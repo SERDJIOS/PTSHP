@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Box, Typography } from "@mui/material";
 
 // Скорость автопрокрутки на телефоне, пикселей в секунду
-const AUTO_SCROLL_SPEED = 30;
+const AUTO_SCROLL_SPEED = 75;
 // Пауза после касания, прежде чем лента снова поедет, мс
 const RESUME_DELAY = 2000;
 
