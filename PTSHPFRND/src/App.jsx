@@ -1,5 +1,5 @@
 import React from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { HashRouter, Routes, Route } from "react-router-dom";
 import { Provider as ReduxProvider } from "react-redux";
 import store from "./redux/store";
 
@@ -24,7 +24,7 @@ function App() {
   return (
 
     <ReduxProvider store={store}>
-      <BrowserRouter>
+      <HashRouter>
         <Header />
         <div className="container">
           <Routes>
@@ -50,7 +50,7 @@ function App() {
           <Footer />
         </div>
         <ModalWindow/>
-      </BrowserRouter>
+      </HashRouter>
     </ReduxProvider>
   );
 }
