@@ -33,6 +33,9 @@ export default function ChoiceSale() {
 
   // 3. Логика прокрутки при движении курсора
   const handleMouseMove = (e) => {
+    // На сенсорных экранах ленту листают пальцем
+    if (!window.matchMedia("(hover: hover)").matches) return;
+
     const container = containerRef.current;
     if (!container) return;
 
@@ -91,12 +94,18 @@ export default function ChoiceSale() {
       </Box>
 
       {/* Горизонтальный контейнер с товарами со скидкой */}
-      <Box sx={{ position: "relative", px: 3 }}>
+      <Box sx={{ position: "relative", px: { xs: 0, sm: 3 } }}>
         <Box
           ref={containerRef}
           sx={{
             display: "flex",
             overflowX: "hidden",
+            "@media (hover: none)": {
+              overflowX: "auto",
+              scrollSnapType: "x proximity",
+              scrollbarWidth: "none",
+              "&::-webkit-scrollbar": { display: "none" },
+            },
             cursor: "pointer",
           }}
           onMouseMove={handleMouseMove}
@@ -105,8 +114,9 @@ export default function ChoiceSale() {
             <Box
               key={product.id}
               sx={{
-                minWidth: 300,
-                mx: 2,
+                width: { xs: 260, sm: 300 },
+                scrollSnapAlign: "start",
+                mx: { xs: 1, sm: 2 },
                 flexShrink: 0,
               }}
             >

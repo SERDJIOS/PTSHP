@@ -45,3 +45,12 @@
   color: black;
 
 }
+
+@media (max-width: 576px) {
+  .carouselContainer {
+    margin: 20px 0 24px;
+    padding-top: 0;
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+}

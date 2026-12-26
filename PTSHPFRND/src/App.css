@@ -23,3 +23,15 @@ body {
   margin-top: 128px; 
 }
 
+/* Анимации баннера не должны расширять страницу по горизонтали */
+#root {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+@media (max-width: 576px) {
+  body {
+    margin-top: 0;
+    padding-top: 76px;
+  }
+}

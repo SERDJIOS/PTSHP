@@ -23,6 +23,9 @@ export default function Choice() {
 
   // Обработчик движения курсора по контейнеру
   const handleMouseMove = (e) => {
+    // На сенсорных экранах ленту листают пальцем
+    if (!window.matchMedia("(hover: hover)").matches) return;
+
     const container = containerRef.current;
     if (!container) return;
 
@@ -91,6 +94,12 @@ export default function Choice() {
         sx={{
           display: "flex",
           overflowX: "hidden",
+          "@media (hover: none)": {
+            overflowX: "auto",
+            scrollSnapType: "x proximity",
+            scrollbarWidth: "none",
+            "&::-webkit-scrollbar": { display: "none" },
+          },
           overflowY: "visible",
           cursor: "pointer",
           minHeight: "420px",
@@ -101,8 +110,9 @@ export default function Choice() {
           <Box
             key={category.id}
             sx={{
-              minWidth: 300,
-              mx: 2,
+              width: { xs: 260, sm: 300 },
+              scrollSnapAlign: "start",
+              mx: { xs: 1, sm: 2 },
               textAlign: "center",
               flexShrink: 0,
             }}

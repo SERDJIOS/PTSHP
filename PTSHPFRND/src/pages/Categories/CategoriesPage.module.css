@@ -30,7 +30,7 @@
 
 
 .CategoriesPage_itemBox p {
-    font-family: 'Montserrat, sans-serif';
+    font-family: 'Montserrat', sans-serif;
     font-size: clamp(16px, 1.8vw, 20px);
     font-weight: 500;
     line-height: 26px;
