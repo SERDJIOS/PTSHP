@@ -2,9 +2,18 @@ import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Box, Typography } from "@mui/material";
 
+// Скорость автопрокрутки на телефоне, пикселей в секунду
+const AUTO_SCROLL_SPEED = 30;
+// Пауза после касания, прежде чем лента снова поедет, мс
+const RESUME_DELAY = 2000;
+
 export default function Choice() {
   const [images, setImages] = useState([]);
+  const [isTouch] = useState(() => window.matchMedia("(hover: none)").matches);
   const containerRef = useRef(null);
+
+  // На телефоне список выводится дважды, чтобы лента крутилась по кругу без рывка
+  const items = isTouch ? [...images, ...images] : images;
 
   // Загружаем категории
   useEffect(() => {
@@ -20,6 +29,75 @@ export default function Choice() {
         console.error("There was an error fetching the data!", error);
       });
   }, []);
+
+  // Медленная автопрокрутка на сенсорных экранах; касание ставит её на паузу
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!isTouch || !container || images.length === 0) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let frame;
+    let timer;
+    let lastTime = null;
+    let paused = false;
+    let position = container.scrollLeft;
+
+    const step = (time) => {
+      if (!paused && lastTime !== null) {
+        // Ширина одного полного набора категорий
+        const loopWidth =
+          container.children[images.length].offsetLeft -
+          container.children[0].offsetLeft;
+        // Ограничиваем шаг, чтобы лента не прыгала после возврата на вкладку
+        const delta = Math.min(time - lastTime, 50);
+        position += (AUTO_SCROLL_SPEED * delta) / 1000;
+        if (position >= loopWidth) position -= loopWidth;
+        container.scrollLeft = position;
+      }
+      lastTime = time;
+      frame = requestAnimationFrame(step);
+    };
+
+    const pause = () => {
+      paused = true;
+      clearTimeout(timer);
+    };
+    const resumeLater = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        position = container.scrollLeft;
+        paused = false;
+      }, RESUME_DELAY);
+    };
+    let touching = false;
+    const handleTouchStart = () => {
+      touching = true;
+      pause();
+    };
+    const handleTouchEnd = () => {
+      touching = false;
+      resumeLater();
+    };
+    // Пока лента докатывается по инерции, отсчёт паузы начинается заново
+    const handleScroll = () => {
+      if (paused && !touching) resumeLater();
+    };
+
+    container.addEventListener("touchstart", handleTouchStart, { passive: true });
+    container.addEventListener("touchend", handleTouchEnd);
+    container.addEventListener("touchcancel", handleTouchEnd);
+    container.addEventListener("scroll", handleScroll, { passive: true });
+    frame = requestAnimationFrame(step);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      container.removeEventListener("touchstart", handleTouchStart);
+      container.removeEventListener("touchend", handleTouchEnd);
+      container.removeEventListener("touchcancel", handleTouchEnd);
+      container.removeEventListener("scroll", handleScroll);
+    };
+  }, [images, isTouch]);
 
   // Обработчик движения курсора по контейнеру
   const handleMouseMove = (e) => {
@@ -96,7 +174,6 @@ export default function Choice() {
           overflowX: "hidden",
           "@media (hover: none)": {
             overflowX: "auto",
-            scrollSnapType: "x proximity",
             scrollbarWidth: "none",
             "&::-webkit-scrollbar": { display: "none" },
           },
@@ -106,18 +183,21 @@ export default function Choice() {
         }}
         onMouseMove={handleMouseMove}
       >
-        {images.map((category) => (
+        {items.map((category, index) => (
           <Box
-            key={category.id}
+            key={index}
+            aria-hidden={index >= images.length || undefined}
             sx={{
               width: { xs: 260, sm: 300 },
-              scrollSnapAlign: "start",
               mx: { xs: 1, sm: 2 },
               textAlign: "center",
               flexShrink: 0,
             }}
           >
-            <Link to={`/categories/${category.id}`}>
+            <Link
+              to={`/categories/${category.id}`}
+              tabIndex={index >= images.length ? -1 : undefined}
+            >
               <Box
                 component="img"
                 src={`https://ptshp.onrender.com${category.image}`}
