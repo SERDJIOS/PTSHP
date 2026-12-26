@@ -30,7 +30,7 @@ export default function DiscountForm() {
     setIsLoading(true);
     try {
       // Отправляем данные формы на сервер
-      const response = await fetch("http://localhost:3333/sale/send", {
+      const response = await fetch("https://ptshp.onrender.com/sale/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),

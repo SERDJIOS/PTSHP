@@ -27,7 +27,7 @@ export default function SaleProducts() {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const response = await fetch("http://localhost:3333/products/all");
+        const response = await fetch("https://ptshp.onrender.com/products/all");
         const data = await response.json();
         // Оставляем только товары с discont_price
         const discountedProducts = data.filter(

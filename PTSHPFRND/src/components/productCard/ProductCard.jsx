@@ -32,7 +32,7 @@ const ProductCard = ({ product }) => {
         <div className={styles.productCard_imgBox}>
           {/* Изображение товара */}
           <img
-            src={`http://localhost:3333${product.image}`}
+            src={`https://ptshp.onrender.com${product.image}`}
             alt={product.title}
             className={styles.productCard_img}
           />

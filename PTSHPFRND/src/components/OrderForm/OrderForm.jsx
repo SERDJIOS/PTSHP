@@ -27,7 +27,7 @@ export default function OrderForm({ orderData, form = {}, onInputChange }) {
     setIsLoading(true);
     try {
       // Отправка запроса на сервер
-      const response = await fetch("http://localhost:3333/order/send", {
+      const response = await fetch("https://ptshp.onrender.com/order/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, products: orderData.products }),

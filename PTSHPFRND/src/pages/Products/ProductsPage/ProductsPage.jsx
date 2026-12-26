@@ -24,7 +24,7 @@ export default function ProductsPage() {
   // При изменении categoryId подгружаем товары из соответствующей категории
   useEffect(() => {
     setIsLoading(true);
-    fetch(`http://localhost:3333/categories/${categoryId}`)
+    fetch(`https://ptshp.onrender.com/categories/${categoryId}`)
       .then((res) => res.json())
       .then((response) => {
         console.log(response);

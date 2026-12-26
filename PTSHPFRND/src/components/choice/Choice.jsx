@@ -8,7 +8,7 @@ export default function Choice() {
 
   // Загружаем категории
   useEffect(() => {
-    fetch("http://localhost:3333/categories/all")
+    fetch("https://ptshp.onrender.com/categories/all")
       .then((res) => {
         if (!res.ok) {
           throw new Error(`Error! status: ${res.status}`);
@@ -110,7 +110,7 @@ export default function Choice() {
             <Link to={`/categories/${category.id}`}>
               <Box
                 component="img"
-                src={`http://localhost:3333${category.image}`}
+                src={`https://ptshp.onrender.com${category.image}`}
                 alt={category.title}
                 sx={{
                   width: "100%",

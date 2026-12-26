@@ -30,7 +30,7 @@ export default function ProductDetails() {
   useEffect(() => {
     setIsLoading(true);
 
-    fetch(`http://localhost:3333/products/${productId}`)
+    fetch(`https://ptshp.onrender.com/products/${productId}`)
       .then((response) => response.json())
       .then((data) => {
         if (
@@ -41,7 +41,7 @@ export default function ProductDetails() {
           setProduct(data[0]);
 
           // Запрашиваем название категории, используя categoryId из продукта
-          fetch(`http://localhost:3333/categories/${data[0].categoryId}`)
+          fetch(`https://ptshp.onrender.com/categories/${data[0].categoryId}`)
             .then((res) => res.json())
             .then((categoryRes) => {
               setCategoryName(categoryRes.category.title);
@@ -127,7 +127,7 @@ export default function ProductDetails() {
         <div className={styles.ProductDetailsPageBox_item}>
           <div className={styles.ProductDetailsPageBox_itemImg_right}>
             {/* Изображение товара */}
-            <img src={`http://localhost:3333${image}`} alt={title} />
+            <img src={`https://ptshp.onrender.com${image}`} alt={title} />
           </div>
 
           <div className={styles.ProductDetailsPageBox_itemInfo}>

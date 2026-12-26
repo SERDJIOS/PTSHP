@@ -18,7 +18,7 @@ export default function AllProducts() {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const response = await fetch("http://localhost:3333/products/all");
+        const response = await fetch("https://ptshp.onrender.com/products/all");
         const data = await response.json();
         setProducts(data);
       } catch (error) {

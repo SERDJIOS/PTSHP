@@ -13,7 +13,7 @@ export default function CategoriesPage() {
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const response = await fetch("http://localhost:3333/categories/all");
+        const response = await fetch("https://ptshp.onrender.com/categories/all");
         const json = await response.json();
         setCategories(json);
       } catch (error) {
@@ -42,7 +42,7 @@ export default function CategoriesPage() {
           <Link key={category.id} to={`/categories/${category.id}`}>
             <div className={styles.CategoriesPage_itemBox}>
               <img
-                src={`http://localhost:3333${category.image}`}
+                src={`https://ptshp.onrender.com${category.image}`}
                 alt={category.title}
                 className={styles.CategoriesPage_item}
               />

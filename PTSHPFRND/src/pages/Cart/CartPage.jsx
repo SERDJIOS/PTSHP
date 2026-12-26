@@ -92,7 +92,7 @@ export default function CartPage() {
               <div className={styles.ShoppingCartItem} key={item.id}>
                 <div className={styles.ShoppingCartItemImage}>
                   <img
-                    src={`http://localhost:3333${item.image}`}
+                    src={`https://ptshp.onrender.com${item.image}`}
                     alt={item.title}
                   />
                 </div>

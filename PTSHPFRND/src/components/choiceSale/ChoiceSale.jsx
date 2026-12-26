@@ -12,7 +12,7 @@ export default function ChoiceSale() {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const response = await fetch("http://localhost:3333/products/all");
+        const response = await fetch("https://ptshp.onrender.com/products/all");
         if (!response.ok) {
           throw new Error(`Error! Status: ${response.status}`);
         }
