@@ -1,0 +1,169 @@
+.filterWrap {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+
+.filterPriceWrap {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.filterPriceCaption {
+  font-size: clamp(16px, 1.8vw, 20px);
+  font-weight: 600;
+  line-height: 26px;
+  text-align: left;
+}
+
+.filterMinPrice {
+  width: 112px;
+  height: 36px;
+  border: 1px solid #1017e6;
+  padding: 8px 16px;
+  border-radius: 6px;
+  margin: 0 16px;
+}
+
+.filterMinPrice::placeholder {
+  color: #000000;
+}
+
+.filterMaxPrice {
+  width: 112px;
+  height: 36px;
+  border: 1px solid #1017e6;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background-color: transparent;
+}
+
+.filterMaxPrice::placeholder {
+  color: #000000;
+}
+
+/* Блок discount */
+.filterDiscountWrap {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.filterDiscountCaption {
+  font-size: clamp(16px, 1.8vw, 20px);
+  font-weight: 600;
+  line-height: 26px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.filterDiscountCheck {
+  appearance: none;
+  width: 36px;
+  height: 36px;
+  margin-left: 16px;
+  border: 1px solid #1017e6;
+  border-radius: 6px;
+  background-color: #fff;
+  cursor: pointer;
+  position: relative;
+}
+
+.filterDiscountCheck:checked {
+  background-color: #11e8;
+  border-color: #1017e6;
+}
+
+.filterDiscountCheck:checked::after {
+  content: "✓";
+  color: #fff;
+  font-size: 18px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.filterSortWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.filterSortCaption {
+  display: flex;
+  align-items: center;
+  font-size: clamp(16px, 1.8vw, 20px);
+  font-weight: 600;
+  line-height: 26px;
+  text-align: left;
+  position: relative;
+}
+
+.filterSortDropdown {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 200px;
+  height: 36px;
+  border: 1px solid #1017e6;
+  padding: 8px 8px 8px 16px;
+  border-radius: 6px;
+  margin-left: 16px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20.16px;
+  text-align: left;
+  appearance: none;
+  cursor: pointer;
+  background: white;
+  position: relative;
+  color: #000000;
+}
+
+.filterSortDropdown > svg {
+  margin: 0 4px;
+}
+
+.filterSortMenu {
+  display: none;
+  position: absolute;
+  top: 36px;
+  right: 0;
+  background-color: #6553ea;
+  border-radius: 6px;
+  width: 200px;
+  padding: 16px;
+  z-index: 99;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.filterSortMenu div {
+  padding: 4px;
+  cursor: pointer;
+  color: #f7f4f4;
+}
+
+.filterSortMenu div:hover,
+.same-as-selected {
+  color: #282828;
+}
+
+.sortIsOpen .filterSortMenu {
+  display: block;
+}
+
+@media (max-width: 992px) {
+  .filterWrap {
+    flex-direction: column;
+    justify-content: start;
+    align-items: start;
+    gap: 16px;
+  }
+}

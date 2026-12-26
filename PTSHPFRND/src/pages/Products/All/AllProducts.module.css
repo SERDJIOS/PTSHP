@@ -1,0 +1,25 @@
+
+.AllProducts {
+    margin: 0 auto;
+    padding: 0 40px;
+    max-width: 1440px;
+}
+.AllProducts h2 {
+    font-family: 'Montserrat';
+    font-size: clamp(30px, 6vw, 64px);
+    text-align: left;
+    margin-bottom: 40px;
+}
+.AllProductsBox {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 32px;
+}
+
+
+@media (max-width: 576px) {
+    .AllProducts {
+        padding:0 15px;
+    }
+}

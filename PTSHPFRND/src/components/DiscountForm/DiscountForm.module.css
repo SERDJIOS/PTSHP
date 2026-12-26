@@ -1,0 +1,118 @@
+.container {
+  max-width: 1360px;
+  background: linear-gradient(to left, #2451c6, #0d50ff);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px 40px 0;
+  border-radius: 12px;
+  margin: 0 auto;
+}
+
+.title {
+  color: #fff;
+  font-size: clamp(25px, 6vw, 64px);
+  font-weight: 700;
+  line-height: clamp(30px, 7vw, 70.4px);
+  text-align: center;
+  font-family: Montserrat, sans-serif;
+}
+
+.content {
+  display: flex;
+}
+
+.imageWrapper {
+  align-self: flex-end;
+}
+
+.image {
+  position: relative;
+  top: 4px;
+  max-width: 100%;
+  height: 100%;
+}
+
+.formWrapper {
+  max-width: 516px;
+  margin-bottom: 32px;
+}
+
+.form {
+  width: 100%;
+}
+
+
+.form :global(.MuiFormLabel-root) {
+  color: #ffffff !important;
+  font-family: "Montserrat", sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 20px !important;
+}
+
+
+.form :global(.MuiFormLabel-root.Mui-focused),
+.form :global(.MuiFormLabel-root.MuiInputLabel-shrink) {
+  color: #f1f3f4 !important;
+}
+
+
+.form :global(.MuiOutlinedInput-input) {
+  color: #ffffff !important;
+  caret-color: #ffffff;
+  font-family: "Montserrat", sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 20px !important;
+  padding: 14px 14px !important;
+}
+
+
+.form :global(.MuiOutlinedInput-notchedOutline) {
+  border-color: #ffffff !important;
+}
+
+.form :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline) {
+  border-color: #ffffff !important;
+}
+
+.form :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
+  border-color: #ffffff !important;
+}
+
+
+.form :global(.MuiInputBase-input::placeholder) {
+  color: #ffffff !important;
+  opacity: 0.6;
+  font-family: "Montserrat", sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 20px !important;
+}
+
+
+.submitButton {
+  display: inline-block;
+  width: 100%;
+  height: 58px;
+  background-color: #ffffff; 
+  color: #000000;           
+  border: none;
+  border-radius: 0;
+  font-size: 20px;
+  text-transform: none;
+  cursor: pointer;
+ 
+  margin-top: 32px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.submitButton:hover {
+  background-color: #000000; 
+  color: #ffffff;           
+}
+
+@media (max-width: 992px) {
+  .content {
+    flex-direction: column-reverse;
+    align-items: center;
+  }
+}

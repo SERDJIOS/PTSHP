@@ -1,0 +1,48 @@
+.container {
+  max-width: 516px;
+  width: 100%;
+  margin-bottom: 32px;
+}
+
+.form {
+  width: 100%;
+}
+
+/* Стили для кнопки */
+.submitButton {
+  text-transform: none;
+  font-size: 20px;
+  margin-top: 16px;
+  margin-bottom: 0;
+  width: 100%;
+  height: 58px;
+  transition: background-color 0.3s, color 0.3s;
+  border: none;
+  background-color: #0d50ff;
+  color: #ffffff;
+}
+
+
+
+
+/* При наведении (как "&:hover": { backgroundColor: "#282828", color: "#FFFFFF" }) */
+.normal:hover {
+  background-color: #282828;
+  color: #ffffff;
+}
+
+/* При нажатии — аналог "&:active": { backgroundColor: "#FFFFFF", color: "#282828", border: "1px solid #282828" } */
+.normal:active {
+  background-color: #ffffff;
+  color: #ffffff;
+  border: 1px solid #282828;
+}
+
+/* Состояние после отправки (submitted) — аналог backgroundColor: "#FFFFFF", color: "#282828", border: "1px solid #282828" */
+.submitted {
+  background-color: #ffffff;
+  color: #ffffff;
+  border: 1px solid #282828;
+}
+
+

@@ -1,0 +1,30 @@
+.saleProductsWrap {
+    margin: 0 auto;
+    padding: 0 40px;
+    max-width: 1440px;
+  }
+  
+
+  .saleProductsWrap h2 {
+    font-family: "Montserrat";
+    font-size: clamp(30px, 6vw, 64px);
+    color: var(--text-primary);
+    text-align: left;
+    margin-bottom: 40px;
+  }
+  
+
+  .saleProductsGrid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 32px;
+  }
+  
+  /* Адаптив */
+  @media (max-width: 576px) {
+    .saleProductsWrap {
+      padding: 0 15px;
+    }
+  }
+  

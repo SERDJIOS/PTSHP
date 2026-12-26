@@ -1,0 +1,47 @@
+.carouselContainer {
+  display: flex;
+  align-items: center;
+  margin: 40px 0;
+  padding-top: 70px;
+}
+
+.carouselItem {
+  font-size: clamp(10px, 1.6vw, 16px);
+  font-weight: 500;
+  color: black;
+  background-color: #FFFFFF;
+  border: 1px solid #0D50FF;
+  border-radius: 6px;
+  white-space: nowrap;
+  padding: 6px 16px;
+  
+}
+
+.carouselItem:hover {
+  background: #10e8;
+}
+
+.carouselActive {
+  color: #111010;
+}
+
+.carouselSeparator {
+  width: 16px;
+  height: 1px;
+  background-color: #DDDDDD;
+}
+
+@media (max-width: 768px) {
+  .carouselItem  {
+    padding: 6px;
+}
+}
+@media (max-width: 576px) {
+  .carouselItem  {
+    padding: 4px;
+}
+}
+.carouselActive h1 {
+  color: black;
+
+}
